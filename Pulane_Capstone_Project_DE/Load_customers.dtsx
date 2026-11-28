@@ -1,25 +1,25 @@
 ﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="11/19/2026 10:00:47 PM"
+  DTS:CreationDate="11/27/2026 12:09:10 AM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="FNBU7CB3C24"
   DTS:CreatorName="FNBJNB01\F5045207"
-  DTS:DTSID="{EFAB37ED-FEE6-44FC-BDC7-267F88D42A49}"
+  DTS:DTSID="{DC471779-2A75-4170-B66B-33E2091A6DDC}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="5"
-  DTS:VersionGUID="{A6427C74-6BFC-4258-B8F5-3B09131E22CF}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{81136C3B-434F-4AAA-9AE0-EF024FA80C0E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
       DTS:CreationName="FLATFILE"
-      DTS:DTSID="{21671B21-8A5C-4661-B2DC-0019C69475D2}"
+      DTS:DTSID="{47CF5D13-1F6E-4329-89CC-6348F348B276}"
       DTS:ObjectName="Flat File Connection Manager">
       <DTS:ObjectData>
         <DTS:ConnectionManager
@@ -39,7 +39,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="&quot;customer_id&quot;"
-              DTS:DTSID="{11C126CB-A322-47D8-B09D-087F7416C5D6}"
+              DTS:DTSID="{DFD7870A-F763-489B-9B15-C94DD34E4A5D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -48,7 +48,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="&quot;customer_unique_id&quot;"
-              DTS:DTSID="{D5876F0D-568C-4834-89DD-FD4D5E22B550}"
+              DTS:DTSID="{7433EF5F-5004-4E33-A81F-53A1CEFE4BE9}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="&quot;customer_zip_code_prefix&quot;"
-              DTS:DTSID="{6F7748CC-96F0-43E1-ABDB-F34CD1469084}"
+              DTS:DTSID="{54B5A987-4F77-4D37-88EF-DD9AFD0D5443}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -66,7 +66,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="&quot;customer_city&quot;"
-              DTS:DTSID="{644774BE-9546-4EB3-9453-2DABFD2E1F46}"
+              DTS:DTSID="{E52DEBBD-35DE-41D0-B736-E9D2062FDE78}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="&quot;customer_state&quot;"
-              DTS:DTSID="{6C3C35DA-D3CA-45CE-9932-97B670563123}"
+              DTS:DTSID="{9C075EDC-B196-4105-ADCD-F63F7CDCBF6E}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -88,7 +88,7 @@
       DTS:refId="Package\Data Flow Task"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
-      DTS:DTSID="{746EB1E7-2572-4C56-A7E4-60DCA62F761D}"
+      DTS:DTSID="{3FD8B885-73D3-4516-B1BC-28CC787C39FC}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="Data Flow Task"
@@ -319,7 +319,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[dbo].[Customers_Stg]</property>
+                  name="OpenRowset">[dbo].[stg_customers]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -434,7 +434,7 @@
                       refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
-                      length="20"
+                      length="50"
                       name="customer_zip_code_prefix" />
                     <externalMetadataColumn
                       refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_city]"
@@ -487,7 +487,34 @@
         </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{9585612D-990B-471A-BC28-0FFE04D4CCF0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
+          SQLTask:SqlStatementSource="USE OList_Stg;&#xA;&#xA;&#xA;IF NOT EXISTS (&#xA;    &#xA;SELECT 1&#xA;    FROM sys.tables&#xA;    &#xA;WHERE name = 'stg_customers'&#xA;&#xA;)&#xA;&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_customers &#xA;(&#xA;        &#xA;customer_id VARCHAR(50),&#xA;        &#xA;customer_unique_id VARCHAR(50),&#xA;        customer_zip_code_prefix VARCHAR(50),&#xA;        &#xA;customer_city VARCHAR(100),&#xA;        &#xA;customer_state VARCHAR(10)&#xA;    );&#xA;&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
   </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{9070AEC1-1C70-4133-8AC9-7B6EDFDA95F7}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Data Flow Task" />
+  </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
 <!--If you manually edit this section and make a mistake, you can delete it. -->
@@ -499,11 +526,37 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="195.833322633472,37.2666664075189" />
         <NodeLayout
           Size="150.4,41.6"
           Id="Package\Data Flow Task"
-          TopLeft="150.833325092164,67.5999995299181" />
+          TopLeft="198.333322496878,138.666665702396" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="275.883322565175,78.8666664075189">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.799999294877"
+              Start="0,0"
+              End="0,52.299999294877">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.299999294877" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -515,25 +568,25 @@
         <NodeLayout
           Size="151.2,41.6"
           Id="Package\Data Flow Task\Flat File Source"
-          TopLeft="211.66665510171,107.466665919357" />
+          TopLeft="232.499987296761,76.2666661363178" />
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\Data Flow Task\OLE DB Destination"
-          TopLeft="208.333321950502,194.133331983354" />
+          TopLeft="229.999987433355,188.933332019515" />
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Flat File Source Output]"
-          TopLeft="290.599988526106,149.066665919357">
+          TopLeft="311.849987365058,117.866666136318">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,45.0666660639975"
+              EndConnector="0,71.0666658831967"
               Start="0,0"
-              End="0,37.5666660639975">
+              End="0,63.5666658831967">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,37.5666660639975" />
+                    End="0,63.5666658831967" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

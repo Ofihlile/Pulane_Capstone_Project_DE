@@ -1,0 +1,58 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/28/2026 10:17:22 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="FNBU7CB3C24"
+  DTS:CreatorName="FNBJNB01\F5045207"
+  DTS:DTSID="{CB1558BA-A6CF-43D4-8578-7FA2CFEFC87D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="LoadOrders"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{E10CFEAE-997D-4D20-B39B-111AAD0B590E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F6B518E9-11B5-4FC9-A405-2398F97AA173}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
+          SQLTask:SqlStatementSource="USE OList_Stg;&#xA;&#xA;GO&#xA;&#xA;&#xA;IF NOT EXISTS (&#xA;    &#xA;SELECT 1&#xA;    &#xA;FROM sys.tables&#xA;    &#xA;WHERE name = 'stg_orders'&#xA;&#xA;&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_orders&#xA;   &#xA; (&#xA;&#xA;       &#x9; order_id VARCHAR(50),&#xA;        &#xA;       &#x9;customer_id VARCHAR(50),&#xA;        &#xA;&#x9;order_status VARCHAR(50),&#xA;        &#x9;order_purchase_timestamp DATETIME,&#xA;        &#x9;order_approved_at DATETIME,&#xA;        &#x9;order_delivered_carrier_date DATETIME,&#xA;        &#x9;order_delivered_customer_date DATETIME,&#xA;        &#x9;order_estimated_delivery_date DATETIME&#xA;    &#xA;);&#xA;&#xA;END;&#xA;GO" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="248.333319764999,37.2666664075189" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

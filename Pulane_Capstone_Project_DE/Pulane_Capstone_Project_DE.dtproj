@@ -26,11 +26,12 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">FNBU7CB3C24</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAm0XCHnwmCUeJ9f1sP+fxBAAAAAACAAAAAAAQZgAAAAEAACAAAABb87tTJ32lqCURPSxNnYgtwba1otxCD6H0n5AFpzsXsQAAAAAOgAAAAAIAACAAAABbffPhRLaWCnSOBq8XjesksJDeMc76qde57FR6w6XpWpAAAACKRJQ7PQW2wWTanOgVZX8iGTA/lBGdAiKTlRaHlPn8wOkd3jAdbglYDebrXyRm4s1eqNJ5nPguCFCdFu+1TOdXzMA04OxYKtGkTBRerfz26rw4pw4W9hUhV24Q8sqneUOxUaFlADmv+/97ERjqI8qA81T2kjxPQn4yOJch1xcyr462TlJNbcU/xLNsC/KnXhJAAAAAEXCFOVVsUXDJklg+XmhBSpGs38CHSxvqCE1LtrODPlYFbpFZEBmPNaGBs1XPvEnGwOdGFSlRx1tPFJOVxHDTfA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAMHainzICPEu2Md092nvYIAAAAAACAAAAAAAQZgAAAAEAACAAAAC0GLL2NSHfdXcyokeMBzRGiVw5fkAjorOIRAQA6eUPDAAAAAAOgAAAAAIAACAAAADW0iHirvGvT8qoxj1uBDEfeOfGCqSztNnhE/NAzNLTY5AAAAA0Sh+tDB2VVizycXjXWArwsFVLlcXOsAFHRZWk6VT+A/YEDxMYaQV2PxGd0Fl4tBObqFtgQoMjIfWEw6LEbGgrj6E4n1B7jrcaxVJSM/0ihJC+qNN9zU7UIlEKQ2nVn/fQa40jQQHFwq2z6E0RB/eX3PshlkgUXsXxGP6h/kcrZxe98uKMQduohpyN7dfr7Q5AAAAAA4Hugr73dRr3ghsGqxOmTEWdx3544tpCPjBE6Yq5+LBnCcevxJRfk1xHq6dvNRODqzg2LQoi8F3YJEqXvru5sw==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
-          <SSIS:Package SSIS:Name="Load_customers.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Load_Customers.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="LoadOrders.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="FNBU7CB3C24.OList_Stg.conmgr" />
@@ -336,16 +337,16 @@
             </SSIS:Parameter>
           </SSIS:ProjectConnectionParameters>
           <SSIS:PackageInfo>
-            <SSIS:PackageMetaData SSIS:Name="Load_customers.dtsx">
+            <SSIS:PackageMetaData SSIS:Name="Load_Customers.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{EFAB37ED-FEE6-44FC-BDC7-267F88D42A49}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{DC471779-2A75-4170-B66B-33E2091A6DDC}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">5</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">13</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{A6427C74-6BFC-4258-B8F5-3B09131E22CF}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{81136C3B-434F-4AAA-9AE0-EF024FA80C0E}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -514,6 +515,8 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">
+                    </SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -548,6 +551,23 @@
                   </SSIS:Properties>
                 </SSIS:Parameter>
               </SSIS:Parameters>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="LoadOrders.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{CB1558BA-A6CF-43D4-8578-7FA2CFEFC87D}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">LoadOrders</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{E10CFEAE-997D-4D20-B39B-111AAD0B590E}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
             </SSIS:PackageMetaData>
           </SSIS:PackageInfo>
         </SSIS:DeploymentInfo>
