@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{1BB94B4E-4017-4507-95F1-EEE174573711}">
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{0763D5BE-3EED-4BBE-975D-83314DD62FAA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -497,7 +497,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_payments'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_payments&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        payment_sequential INT,&#xA;        payment_type VARCHAR(50),&#xA;        payment_installments INT,&#xA;        payment_value DECIMAL(18,2)&#xA;    );&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_payments'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_payments&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        payment_sequential INT,&#xA;        payment_type VARCHAR(50),&#xA;        payment_installments INT,&#xA;        payment_value DECIMAL(18,2)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE dbo.stg_payments;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -524,13 +524,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Execute SQL Task"
-          TopLeft="183.333323316442,33.799999764959" />
-        <NodeLayout
           Size="150.4,41.6"
           Id="Package\Data Flow Task"
           TopLeft="194.99998934567,136.066665720476" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="183.333323316442,33.799999764959" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="267.966656331056,75.399999764959">

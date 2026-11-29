@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="3"
-  DTS:VersionGUID="{BAD6385C-86C7-4E3D-B611-318C8D7BB32D}">
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{D1642055-BC09-4851-B5E1-BCCED3681A65}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -599,7 +599,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_order_items'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_order_items&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        order_item_id INT,&#xA;        product_id VARCHAR(50),&#xA;        seller_id VARCHAR(50),&#xA;        shipping_limit_date DATETIME,&#xA;        price DECIMAL(18,2),&#xA;        freight_value DECIMAL(18,2)&#xA;    );&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_order_items'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_order_items&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        order_item_id INT,&#xA;        product_id VARCHAR(50),&#xA;        seller_id VARCHAR(50),&#xA;        shipping_limit_date DATETIME,&#xA;        price DECIMAL(18,2),&#xA;        freight_value DECIMAL(18,2)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE dbo.stg_order_items;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -626,13 +626,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Execute SQL Task"
-          TopLeft="234.166653872365,34.666666425599" />
-        <NodeLayout
           Size="150.4,41.6"
           Id="Package\Data Flow Task"
           TopLeft="252.499986204009,127.399999114076" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="234.166653872365,34.666666425599" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="316.566653872365,76.266666425599">

@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{C6C662A5-FE14-49CA-9E54-16E3F3668D13}">
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{7C709060-08ED-44FA-AD75-AD9A24334FC5}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -450,7 +450,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_sellers'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_sellers&#xA;    (&#xA;        seller_id VARCHAR(50),&#xA;        seller_zip_code_prefix VARCHAR(20),&#xA;        seller_city VARCHAR(100),&#xA;        seller_state VARCHAR(10)&#xA;    );&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_sellers'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_sellers&#xA;    (&#xA;        seller_id VARCHAR(50),&#xA;        seller_zip_code_prefix VARCHAR(20),&#xA;        seller_city VARCHAR(100),&#xA;        seller_state VARCHAR(10)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE dbo.stg_sellers;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -477,13 +477,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Execute SQL Task"
-          TopLeft="222.166654828522,28.8999998372793" />
-        <NodeLayout
           Size="150.4,41.6"
           Id="Package\Data Flow Task"
           TopLeft="229.166654145553,129.133332435356" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="222.166654828522,28.8999998372793" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="304.466654487038,70.4999998372793">

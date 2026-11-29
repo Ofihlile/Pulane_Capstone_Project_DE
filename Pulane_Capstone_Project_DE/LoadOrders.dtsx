@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="LoadOrders"
   DTS:PackageType="5"
-  DTS:VersionBuild="6"
-  DTS:VersionGUID="{5CC3C879-9F76-484A-BB4C-FA2B7E79FA9F}">
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{57F2FBE7-CC5D-4E46-9C80-3E6CA739F06B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -736,7 +736,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_orders'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_orders&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        customer_id VARCHAR(50),&#xA;        order_status VARCHAR(50),&#xA;        order_purchase_timestamp VARCHAR(50),&#xA;        order_approved_at VARCHAR(50),&#xA;        order_delivered_carrier_date VARCHAR(50),&#xA;        order_delivered_customer_date VARCHAR(50),&#xA;        order_estimated_delivery_date VARCHAR(50)&#xA;    );&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_orders'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_orders&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        customer_id VARCHAR(50),&#xA;        order_status VARCHAR(50),&#xA;        order_purchase_timestamp VARCHAR(50),&#xA;        order_approved_at VARCHAR(50),&#xA;        order_delivered_carrier_date VARCHAR(50),&#xA;        order_delivered_customer_date VARCHAR(50),&#xA;        order_estimated_delivery_date VARCHAR(50)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE dbo.stg_orders;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -763,13 +763,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Execute SQL Task"
-          TopLeft="248.333319764999,37.2666664075189" />
-        <NodeLayout
           Size="150.4,41.6"
           Id="Package\Data Flow Task"
           TopLeft="260.833319082029,129.999999095996" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="248.333319764999,37.2666664075189" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="333.383319423514,78.8666664075189">

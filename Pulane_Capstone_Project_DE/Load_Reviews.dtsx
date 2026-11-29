@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{FB41701B-62EC-4908-AC8D-129C3E73AD46}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{7FA3EC20-A062-49A9-8AF9-C503A08116A2}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -928,7 +928,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_reviews'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_reviews&#xA;    (&#xA;        review_id VARCHAR(50),&#xA;        order_id VARCHAR(50),&#xA;        review_score INT,&#xA;        review_comment_title VARCHAR(255),&#xA;        review_comment_message VARCHAR(MAX),&#xA;        review_creation_date DATETIME,&#xA;        review_answer_timestamp DATETIME&#xA;    );&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_reviews'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_reviews&#xA;    (&#xA;        review_id VARCHAR(50),&#xA;        order_id VARCHAR(50),&#xA;        review_score INT,&#xA;        review_comment_title VARCHAR(255),&#xA;        review_comment_message VARCHAR(MAX),&#xA;        review_creation_date DATETIME,&#xA;        review_answer_timestamp DATETIME&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE dbo.stg_reviews;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -955,13 +955,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Execute SQL Task"
-          TopLeft="251.666652916207,42.4666663713588" />
-        <NodeLayout
           Size="150.4,41.6"
           Id="Package\Data Flow Task"
           TopLeft="268.333318672247,139.533332363036" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="251.666652916207,42.4666663713588" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="334.066652916207,84.0666663713588">
