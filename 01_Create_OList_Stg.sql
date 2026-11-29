@@ -29,11 +29,11 @@ BEGIN
         order_id VARCHAR(50),
         customer_id VARCHAR(50),
         order_status VARCHAR(50),
-        order_purchase_timestamp DATETIME,
-        order_approved_at DATETIME,
-        order_delivered_carrier_date DATETIME,
-        order_delivered_customer_date DATETIME,
-        order_estimated_delivery_date DATETIME
+        order_purchase_timestamp VARCHAR(50),
+        order_approved_at VARCHAR(50),
+        order_delivered_carrier_date VARCHAR(50),
+        order_delivered_customer_date VARCHAR(50),
+        order_estimated_delivery_date VARCHAR(50)
     );
 END;
 
@@ -47,14 +47,14 @@ BEGIN
     CREATE TABLE dbo.stg_products
     (
         product_id VARCHAR(50),
-        product_category_name VARCHAR(100),
-        product_name_lenght INT,
-        product_description_lenght INT,
-        product_photos_qty INT,
-        product_weight_g INT,
-        product_length_cm INT,
-        product_height_cm INT,
-        product_width_cm INT
+    product_category_name VARCHAR(100),
+    product_name_lenght VARCHAR(50),
+    product_description_lenght VARCHAR(50),
+    product_photos_qty VARCHAR(50),
+    product_weight_g VARCHAR(50),
+    product_length_cm VARCHAR(50),
+    product_height_cm VARCHAR(50),
+    product_width_cm VARCHAR(50)
     );
 END;
 
@@ -113,6 +113,7 @@ BEGIN
     );
 END;
 
+
 -- Sellers
 IF NOT EXISTS (
     SELECT 1
@@ -145,6 +146,22 @@ BEGIN
         geolocation_state VARCHAR(10)
     );
 END;
+
+---Product category translation
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.tables
+    WHERE name = 'stg_product_category_translation'
+)
+BEGIN
+    CREATE TABLE dbo.stg_product_category_name_translation
+    (
+
+	product_category_name NVARCHAR(255),
+    	product_category_name_english NVARCHAR(255)
+    );
+END
 
 -- Verify tables
 SELECT name
