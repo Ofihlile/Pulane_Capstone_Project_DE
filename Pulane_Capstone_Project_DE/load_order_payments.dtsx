@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="5"
-  DTS:VersionGUID="{6ED43678-4137-4FA9-9B22-3AED9DE56AA9}">
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{0B3F3517-1159-447F-B0FA-E038D60AFA6A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -497,7 +497,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'payments'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE bronze.payments&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        payment_sequential INT,&#xA;        payment_type VARCHAR(50),&#xA;        payment_installments INT,&#xA;        payment_value DECIMAL(18,2)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE bronze.payments;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF OBJECT_ID('bronze.order_payments', 'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE bronze.order_payments&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        payment_sequential VARCHAR(50),&#xA;        payment_type VARCHAR(50),&#xA;        payment_installments VARCHAR(50),&#xA;        payment_value VARCHAR(50)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE bronze.order_payments;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>

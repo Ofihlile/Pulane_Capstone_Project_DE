@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="15"
-  DTS:VersionGUID="{A9960D2D-8704-47A9-AA0B-616BF937DD12}">
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{44D926B3-89E3-40AA-9640-8EC9E1206DE7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -928,7 +928,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'reviews'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE bronze.reviews&#xA;    (&#xA;        review_id VARCHAR(50),&#xA;        order_id VARCHAR(50),&#xA;        review_score INT,&#xA;        review_comment_title VARCHAR(255),&#xA;        review_comment_message VARCHAR(MAX),&#xA;        review_creation_date DATETIME,&#xA;        review_answer_timestamp DATETIME&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE bronze.reviews;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF OBJECT_ID('bronze.order_reviews', 'U') IS NULL&#xA;BEGIN&#xA;    CREATE TABLE bronze.order_reviews&#xA;    (&#xA;        review_id VARCHAR(50),&#xA;        order_id VARCHAR(50),&#xA;        review_score VARCHAR(50),&#xA;        review_comment_title NVARCHAR(255),&#xA;        review_comment_message NVARCHAR(MAX),&#xA;        review_creation_date VARCHAR(50),&#xA;        review_answer_timestamp VARCHAR(50)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE bronze.order_reviews;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>

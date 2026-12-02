@@ -121,6 +121,7 @@ GO
 
 -----------------Load data into geolocation table-------------
 
+/*
 USE olist_dwh;
 GO
 
@@ -180,6 +181,96 @@ BEGIN CATCH
 END CATCH;
 
 GO
+*/
+
+
+---Updated load into geolaction
+
+
+USE olist_dwh;
+GO
+
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+
+BEGIN TRY
+    BEGIN TRANSACTION;
+
+    IF OBJECT_ID('tempdb..#CleanGeolocation') IS NOT NULL
+        DROP TABLE #CleanGeolocation;
+
+    WITH RankedLocations AS
+    (
+        SELECT
+            zip_code_prefix,
+            latitude,
+            longitude,
+            city,
+            state,
+            ROW_NUMBER() OVER
+            (
+                PARTITION BY zip_code_prefix
+                ORDER BY
+                    city,
+                    state,
+                    latitude,
+                    longitude
+            ) AS rn
+        FROM silver.geolocation
+    ),
+    AveragedCoordinates AS
+    (
+        SELECT
+            zip_code_prefix,
+            AVG(latitude) AS latitude,
+            AVG(longitude) AS longitude
+        FROM silver.geolocation
+        GROUP BY zip_code_prefix
+    )
+    SELECT
+        r.zip_code_prefix,
+        a.latitude,
+        a.longitude,
+        r.city,
+        r.state
+    INTO #CleanGeolocation
+    FROM RankedLocations r
+    INNER JOIN AveragedCoordinates a
+        ON r.zip_code_prefix = a.zip_code_prefix
+    WHERE r.rn = 1;
+
+    DELETE FROM silver.geolocation;
+
+    INSERT INTO silver.geolocation
+    (
+        zip_code_prefix,
+        latitude,
+        longitude,
+        city,
+        state
+    )
+    SELECT
+        zip_code_prefix,
+        latitude,
+        longitude,
+        city,
+        state
+    FROM #CleanGeolocation;
+
+    COMMIT TRANSACTION;
+
+    SELECT
+        COUNT(*) AS total_rows,
+        COUNT(DISTINCT zip_code_prefix) AS unique_zip_prefixes
+    FROM silver.geolocation;
+
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
+
+    THROW;
+END CATCH;
 
 -----Verify the load
 SELECT COUNT(*) AS bronze_count
@@ -722,6 +813,7 @@ END
 GO
 
 -------------Load data
+/*
 USE olist_dwh;
 
 BEGIN TRY
@@ -789,6 +881,111 @@ BEGIN CATCH
 
 END CATCH;
 GO
+*/
+
+/*Use a deduplicated script instead*/
+
+
+USE olist_dwh;
+GO
+
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+
+BEGIN TRY
+    BEGIN TRANSACTION;
+
+    -- Build a deduplicated copy of Silver reviews
+    IF OBJECT_ID('tempdb..#CleanReviews') IS NOT NULL
+        DROP TABLE #CleanReviews;
+
+    WITH RankedReviews AS
+    (
+        SELECT
+            r.review_id,
+            r.order_id,
+            r.review_score,
+            r.comment_title,
+            r.comment_message,
+            r.creation_ts,
+            r.answer_ts,
+            ROW_NUMBER() OVER
+            (
+                PARTITION BY r.review_id
+                ORDER BY
+                    o.purchase_ts ASC,
+                    r.order_id ASC
+            ) AS rn
+        FROM silver.order_reviews r
+        INNER JOIN silver.orders o
+            ON r.order_id = o.order_id
+    )
+    SELECT
+        review_id,
+        order_id,
+        review_score,
+        comment_title,
+        comment_message,
+        creation_ts,
+        answer_ts
+    INTO #CleanReviews
+    FROM RankedReviews
+    WHERE rn = 1;
+
+    -- Confirm no review IDs were lost because of missing orders
+    IF (SELECT COUNT(*) FROM #CleanReviews) <>
+       (SELECT COUNT(DISTINCT review_id)
+        FROM silver.order_reviews)
+        THROW 50001,
+              'Deduplication validation failed.',
+              1;
+
+    -- Remove the old composite primary key
+    ALTER TABLE silver.order_reviews
+    DROP CONSTRAINT PK__order_re__E4EDABB2FBC2B89C;
+
+    -- Replace existing Silver data
+    DELETE FROM silver.order_reviews;
+
+    INSERT INTO silver.order_reviews
+    (
+        review_id,
+        order_id,
+        review_score,
+        comment_title,
+        comment_message,
+        creation_ts,
+        answer_ts
+    )
+    SELECT
+        review_id,
+        order_id,
+        review_score,
+        comment_title,
+        comment_message,
+        creation_ts,
+        answer_ts
+    FROM #CleanReviews;
+
+    -- Create primary key on review_id only
+    ALTER TABLE silver.order_reviews
+    ADD CONSTRAINT PK_silver_order_reviews
+        PRIMARY KEY CLUSTERED (review_id);
+
+    COMMIT TRANSACTION;
+
+    SELECT
+        COUNT(*) AS total_reviews,
+        COUNT(DISTINCT review_id) AS unique_review_ids
+    FROM silver.order_reviews;
+
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
+
+    THROW;
+END CATCH;
 
 ---Verify the count
 SELECT COUNT(*) AS bronze_count
@@ -796,4 +993,110 @@ FROM bronze.order_reviews;
 
 SELECT COUNT(*) AS silver_count
 FROM silver.order_reviews;
+
+
+
+------------------------------------------------------------------------------------------Deduplicate Silver safely-----------------------------------------------------------------------
+
+USE olist_dwh;
+GO
+
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+
+BEGIN TRY
+    BEGIN TRANSACTION;
+
+    -- Build a deduplicated copy of Silver reviews
+    IF OBJECT_ID('tempdb..#CleanReviews') IS NOT NULL
+        DROP TABLE #CleanReviews;
+
+    WITH RankedReviews AS
+    (
+        SELECT
+            r.review_id,
+            r.order_id,
+            r.review_score,
+            r.comment_title,
+            r.comment_message,
+            r.creation_ts,
+            r.answer_ts,
+            ROW_NUMBER() OVER
+            (
+                PARTITION BY r.review_id
+                ORDER BY
+                    o.purchase_ts ASC,
+                    r.order_id ASC
+            ) AS rn
+        FROM silver.order_reviews r
+        INNER JOIN silver.orders o
+            ON r.order_id = o.order_id
+    )
+    SELECT
+        review_id,
+        order_id,
+        review_score,
+        comment_title,
+        comment_message,
+        creation_ts,
+        answer_ts
+    INTO #CleanReviews
+    FROM RankedReviews
+    WHERE rn = 1;
+
+    -- Confirm no review IDs were lost because of missing orders
+    IF (SELECT COUNT(*) FROM #CleanReviews) <>
+       (SELECT COUNT(DISTINCT review_id)
+        FROM silver.order_reviews)
+        THROW 50001,
+              'Deduplication validation failed.',
+              1;
+
+    -- Remove the old composite primary key
+    ALTER TABLE silver.order_reviews
+    DROP CONSTRAINT PK__order_re__E4EDABB2FBC2B89C;
+
+    -- Replace existing Silver data
+    DELETE FROM silver.order_reviews;
+
+    INSERT INTO silver.order_reviews
+    (
+        review_id,
+        order_id,
+        review_score,
+        comment_title,
+        comment_message,
+        creation_ts,
+        answer_ts
+    )
+    SELECT
+        review_id,
+        order_id,
+        review_score,
+        comment_title,
+        comment_message,
+        creation_ts,
+        answer_ts
+    FROM #CleanReviews;
+
+    -- Create primary key on review_id only
+    ALTER TABLE silver.order_reviews
+    ADD CONSTRAINT PK_silver_order_reviews
+        PRIMARY KEY CLUSTERED (review_id);
+
+    COMMIT TRANSACTION;
+
+    SELECT
+        COUNT(*) AS total_reviews,
+        COUNT(DISTINCT review_id) AS unique_review_ids
+    FROM silver.order_reviews;
+
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
+
+    THROW;
+END CATCH;
+
 
