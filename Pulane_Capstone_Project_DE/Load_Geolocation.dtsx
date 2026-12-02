@@ -5,14 +5,14 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="FNBU7CB3C24"
   DTS:CreatorName="FNBJNB01\F5045207"
-  DTS:DTSID="{6EFE4915-42A1-4049-BF76-52F130BF665B}"
+  DTS:DTSID="{6CFCA20A-ED30-4F57-AAEA-8BAAFEAA80F5}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="7177"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="load_geolocation"
   DTS:PackageType="5"
-  DTS:VersionBuild="5"
-  DTS:VersionGUID="{DD2F613C-A840-41E8-B276-C80635100C59}">
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{63113E20-49F4-4180-AFB4-C2CA33CE406B}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -319,7 +319,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[dbo].[stg_geolocation]</property>
+                  name="OpenRowset">[bronze].[geolocation]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -501,7 +501,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_geolocation'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_geolocation&#xA;    (&#xA;        geolocation_zip_code_prefix VARCHAR(20),&#xA;        geolocation_lat DECIMAL(18,8),&#xA;        geolocation_lng DECIMAL(18,8),&#xA;        geolocation_city VARCHAR(100),&#xA;        geolocation_state VARCHAR(10)&#xA;    );&#xA;END;&#xA;&#xA;---My laptop gives me issues deleting the toolbox controllers, &#xA;---Instead of creating two execute tasks, I will use one.&#xA;&#xA;---Truncate table task&#xA;TRUNCATE TABLE dbo.stg_geolocation;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'geolocation'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE bronze.geolocation&#xA;    (&#xA;        geolocation_zip_code_prefix VARCHAR(20),&#xA;        geolocation_lat DECIMAL(18,8),&#xA;        geolocation_lng DECIMAL(18,8),&#xA;        geolocation_city VARCHAR(100),&#xA;        geolocation_state VARCHAR(10)&#xA;    );&#xA;END;&#xA;&#xA;---My laptop gives me issues deleting the toolbox controllers, &#xA;---Instead of creating two execute tasks, I will use one.&#xA;&#xA;---Truncate table task&#xA;TRUNCATE TABLE bronze.geolocation;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -564,7 +564,7 @@
     design-time-name="Package\Data Flow Task">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\Data Flow Task\OLE DB Destination"
@@ -604,9 +604,7 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

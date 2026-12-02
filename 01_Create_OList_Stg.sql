@@ -168,3 +168,125 @@ SELECT name
 FROM sys.tables
 WHERE name LIKE 'stg_%'
 ORDER BY name;
+
+---Count the data loaded in all the tables
+
+SELECT COUNT(*) AS Customers FROM dbo.stg_customers;
+SELECT COUNT(*) AS Geolocation FROM dbo.stg_geolocation;
+SELECT COUNT(*) AS OrderItems FROM dbo.stg_order_items;
+SELECT COUNT(*) AS Payments FROM dbo.stg_payments;
+SELECT COUNT(*) AS Products FROM dbo.stg_products;
+SELECT COUNT(*) AS Reviews FROM dbo.stg_reviews;
+SELECT COUNT(*) AS Sellers FROM dbo.stg_sellers;
+SELECT COUNT(*) AS Orders FROM dbo.stg_orders;
+SELECT COUNT(*) AS ProductCategoryTranslation FROM dbo.stg_product_category_translation;
+
+SELECT COUNT(*) AS TotalRows,
+       COUNT(DISTINCT product_category_name) AS UniqueRows
+FROM dbo.stg_product_category_translation;
+
+TRUNCATE TABLE dbo.stg_product_category_translation;
+
+SELECT COUNT(*)
+FROM dbo.stg_product_category_translation;
+
+TRUNCATE TABLE dbo.stg_product_category_translation;
+
+SELECT COUNT(*) 
+FROM dbo.stg_product_category_translation;
+
+SELECT COUNT(*) 
+FROM dbo.stg_product_category_translation;
+
+SELECT product_category_name,
+       COUNT(*) AS Cnt
+FROM dbo.stg_product_category_translation
+GROUP BY product_category_name
+HAVING COUNT(*) > 1;
+
+SELECT COUNT(*) FROM dbo.stg_product_category_translation;
+
+SELECT COUNT(DISTINCT product_category_name)
+FROM dbo.stg_product_category_translation;
+
+SELECT COUNT(*) FROM dbo.stg_customers;
+
+TRUNCATE TABLE dbo.stg_customers;
+TRUNCATE TABLE dbo.stg_geolocation;
+TRUNCATE TABLE dbo.stg_order_items;
+TRUNCATE TABLE dbo.stg_payments;
+TRUNCATE TABLE dbo.stg_products;
+TRUNCATE TABLE dbo.stg_reviews;
+TRUNCATE TABLE dbo.stg_sellers;
+TRUNCATE TABLE dbo.stg_orders;
+TRUNCATE TABLE dbo.stg_product_category_translation;
+
+---Updating the schema and table names to align with the requirements
+
+----Creating the bronze schema to align with project requirements for snake naming convention
+USE olist_stg;
+GO
+
+CREATE SCHEMA bronze;
+GO
+
+---Confirm if the schema is created and table names are updated
+USE olist_stg;
+GO
+
+SELECT
+    s.name AS schema_name,
+    t.name AS table_name
+FROM sys.tables t
+JOIN sys.schemas s
+    ON t.schema_id = s.schema_id
+ORDER BY s.name, t.name;
+GO
+
+---Alater the schema and transfer the tables info
+
+USE olist_stg;
+GO
+
+ALTER SCHEMA bronze TRANSFER dbo.stg_customers;
+ALTER SCHEMA bronze TRANSFER dbo.stg_orders;
+ALTER SCHEMA bronze TRANSFER dbo.stg_order_items;
+ALTER SCHEMA bronze TRANSFER dbo.stg_products;
+ALTER SCHEMA bronze TRANSFER dbo.stg_payments;
+ALTER SCHEMA bronze TRANSFER dbo.stg_reviews;
+ALTER SCHEMA bronze TRANSFER dbo.stg_sellers;
+ALTER SCHEMA bronze TRANSFER dbo.stg_geolocation;
+ALTER SCHEMA bronze TRANSFER dbo.stg_product_category_translation;
+GO
+
+--Rename the tables after altering
+EXEC sp_rename 'bronze.stg_customers', 'customers';
+EXEC sp_rename 'bronze.stg_orders', 'orders';
+EXEC sp_rename 'bronze.stg_order_items', 'order_items';
+EXEC sp_rename 'bronze.stg_products', 'products';
+EXEC sp_rename 'bronze.stg_payments', 'order_payments';
+EXEC sp_rename 'bronze.stg_reviews', 'order_reviews';
+EXEC sp_rename 'bronze.stg_sellers', 'sellers';
+EXEC sp_rename 'bronze.stg_geolocation', 'geolocation';
+EXEC sp_rename 'bronze.stg_product_category_translation', 'product_category_translation';
+GO
+
+---Confirm the transfer happened successfully
+
+USE olist_stg;
+GO
+
+SELECT
+    s.name AS schema_name,
+    t.name AS table_name
+FROM sys.tables t
+JOIN sys.schemas s
+    ON t.schema_id = s.schema_id
+ORDER BY s.name, t.name;
+
+select * from bronze.customers
+
+---Dropping extra tables created
+drop table dbo.Customers_Stg
+drop table dbo.[dbo.stg_customers]
+drop table dbo.stg_product_category_name_translation

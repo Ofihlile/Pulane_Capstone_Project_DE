@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="3"
-  DTS:VersionGUID="{0763D5BE-3EED-4BBE-975D-83314DD62FAA}">
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{6ED43678-4137-4FA9-9B22-3AED9DE56AA9}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -319,7 +319,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[dbo].[stg_payments]</property>
+                  name="OpenRowset">[bronze].[order_payments]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -497,7 +497,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_payments'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_payments&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        payment_sequential INT,&#xA;        payment_type VARCHAR(50),&#xA;        payment_installments INT,&#xA;        payment_value DECIMAL(18,2)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE dbo.stg_payments;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'payments'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE bronze.payments&#xA;    (&#xA;        order_id VARCHAR(50),&#xA;        payment_sequential INT,&#xA;        payment_type VARCHAR(50),&#xA;        payment_installments INT,&#xA;        payment_value DECIMAL(18,2)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE bronze.payments;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -562,13 +562,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="151.2,41.6"
-          Id="Package\Data Flow Task\Flat File Source"
-          TopLeft="303.333316759931,34.666666425599" />
-        <NodeLayout
           Size="171.2,41.6"
           Id="Package\Data Flow Task\OLE DB Destination"
           TopLeft="303.333316759931,149.933332290716" />
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\Data Flow Task\Flat File Source"
+          TopLeft="303.333316759931,34.666666425599" />
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Flat File Source Output]"
           TopLeft="378.933316759931,76.266666425599">

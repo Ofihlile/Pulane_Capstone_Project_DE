@@ -5,14 +5,14 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="FNBU7CB3C24"
   DTS:CreatorName="FNBJNB01\F5045207"
-  DTS:DTSID="{2D8E3D2C-97C5-47D8-9B2A-299D8F50A66D}"
+  DTS:DTSID="{395CB06F-24CA-4FAC-9F72-EB4D4B7B1615}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="7177"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="load_sellers"
   DTS:PackageType="5"
-  DTS:VersionBuild="3"
-  DTS:VersionGUID="{7C709060-08ED-44FA-AD75-AD9A24334FC5}">
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{505CA99D-1C10-4644-9D43-DED5230EBA20}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -282,7 +282,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[dbo].[stg_sellers]</property>
+                  name="OpenRowset">[bronze].[sellers]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -450,7 +450,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_sellers'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_sellers&#xA;    (&#xA;        seller_id VARCHAR(50),&#xA;        seller_zip_code_prefix VARCHAR(20),&#xA;        seller_city VARCHAR(100),&#xA;        seller_state VARCHAR(10)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE dbo.stg_sellers;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'sellers'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE bronze.sellers&#xA;    (&#xA;        seller_id VARCHAR(50),&#xA;        seller_zip_code_prefix VARCHAR(20),&#xA;        seller_city VARCHAR(100),&#xA;        seller_state VARCHAR(10)&#xA;    );&#xA;END;&#xA;&#xA;TRUNCATE TABLE bronze.sellers;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -515,13 +515,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="151.2,41.6"
-          Id="Package\Data Flow Task\Flat File Source"
-          TopLeft="285.833317716089,38.1333330681589" />
-        <NodeLayout
           Size="171.2,41.6"
           Id="Package\Data Flow Task\OLE DB Destination"
           TopLeft="291.666650730703,149.933332290716" />
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\Data Flow Task\Flat File Source"
+          TopLeft="285.833317716089,38.1333330681589" />
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Flat File Source Output]"
           TopLeft="361.433317716089,79.7333330681589">

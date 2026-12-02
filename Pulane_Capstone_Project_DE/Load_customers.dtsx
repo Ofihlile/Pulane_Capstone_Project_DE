@@ -5,14 +5,14 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="FNBU7CB3C24"
   DTS:CreatorName="FNBJNB01\F5045207"
-  DTS:DTSID="{DC471779-2A75-4170-B66B-33E2091A6DDC}"
+  DTS:DTSID="{22157825-0344-42DC-A032-04699275E5A0}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="7177"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="load_customers"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{2A9B6B7B-6208-439D-8F9D-35A7C499CE8E}">
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{C4A5E080-53D0-4DAA-956D-CDDAF9FADEC6}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -319,7 +319,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[dbo].[stg_customers]</property>
+                  name="OpenRowset">[bronze].[customers]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -501,7 +501,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="USE OList_Stg;&#xA;&#xA;&#xA;IF NOT EXISTS (&#xA;    &#xA;SELECT 1&#xA;    FROM sys.tables&#xA;    &#xA;WHERE name = 'stg_customers'&#xA;&#xA;)&#xA;&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_customers &#xA;(&#xA;        &#xA;customer_id VARCHAR(50),&#xA;        &#xA;customer_unique_id VARCHAR(50),&#xA;        customer_zip_code_prefix VARCHAR(50),&#xA;        &#xA;customer_city VARCHAR(100),&#xA;        &#xA;customer_state VARCHAR(10)&#xA;    );&#xA;&#xA;END;&#xA;&#xA;---My laptop gives me issues deleting the toolbox controllers, &#xA;---Instead of creating two execute tasks, I will use one.&#xA;&#xA;---Truncate table task&#xA;TRUNCATE TABLE dbo.stg_customers;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="USE olist_Stg;&#xA;&#xA;&#xA;IF NOT EXISTS (&#xA;    &#xA;SELECT 1&#xA;    FROM sys.tables&#xA;    &#xA;WHERE name = 'customers'&#xA;&#xA;)&#xA;&#xA;BEGIN&#xA;    CREATE TABLE bronze.customers &#xA;(&#xA;        &#xA;customer_id VARCHAR(50),&#xA;        &#xA;customer_unique_id VARCHAR(50),&#xA;        customer_zip_code_prefix VARCHAR(50),&#xA;        &#xA;customer_city VARCHAR(100),&#xA;        &#xA;customer_state VARCHAR(10)&#xA;    );&#xA;&#xA;END;&#xA;&#xA;---My laptop gives me issues deleting the toolbox controllers, &#xA;---Instead of creating two execute tasks, I will use one.&#xA;&#xA;---Truncate table task&#xA;TRUNCATE TABLE bronze.customers " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>

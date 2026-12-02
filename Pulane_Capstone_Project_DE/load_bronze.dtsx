@@ -11,8 +11,8 @@
   DTS:LocaleID="7177"
   DTS:ObjectName="Master_Load_Bronze"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{F28069DC-E094-4FC1-AC75-FD777D5399BD}">
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{A64E9B32-EB18-4180-A0C7-D3A7C70A69A1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -81,7 +81,7 @@
       <DTS:ObjectData>
         <ExecutePackageTask>
           <UseProjectReference>True</UseProjectReference>
-          <PackageName>LoadOrders.dtsx</PackageName>
+          <PackageName>load_orders.dtsx</PackageName>
         </ExecutePackageTask>
       </DTS:ObjectData>
     </DTS:Executable>
@@ -98,7 +98,7 @@
       <DTS:ObjectData>
         <ExecutePackageTask>
           <UseProjectReference>True</UseProjectReference>
-          <PackageName>Load_Payments.dtsx</PackageName>
+          <PackageName>load_order_payments.dtsx</PackageName>
         </ExecutePackageTask>
       </DTS:ObjectData>
     </DTS:Executable>
@@ -149,7 +149,7 @@
       <DTS:ObjectData>
         <ExecutePackageTask>
           <UseProjectReference>True</UseProjectReference>
-          <PackageName>Load_Reviews.dtsx</PackageName>
+          <PackageName>load_order_reviews.dtsx</PackageName>
         </ExecutePackageTask>
       </DTS:ObjectData>
     </DTS:Executable>
@@ -257,6 +257,34 @@
           Size="160,41.6"
           Id="Package\Load Geolocation"
           TopLeft="209.999988526106,38.9999997287988" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Load order items"
+          TopLeft="22.4999987706543,80.5999994395177" />
+        <NodeLayout
+          Size="133.6,41.6"
+          Id="Package\Load orders"
+          TopLeft="33.3333315120804,335.39999766767" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Load payments"
+          TopLeft="214.166654965116,114.399999204477" />
+        <NodeLayout
+          Size="238.4,41.6"
+          Id="Package\Load product category transalation"
+          TopLeft="16.66666575604,171.599998806715" />
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package\Load products"
+          TopLeft="229.999987433355,220.466665178074" />
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package\Load Reviews"
+          TopLeft="4.16666643901016,253.933331567513" />
+        <NodeLayout
+          Size="134.4,41.6"
+          Id="Package\Load sellers"
+          TopLeft="235.833320447969,289.466664653751" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="204.499997131527,16.4999997287988">
@@ -285,10 +313,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="156,41.6"
-          Id="Package\Load order items"
-          TopLeft="22.4999987706543,80.5999994395177" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="209.999988526106,59.7999997287988">
@@ -323,10 +347,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\Load payments"
-          TopLeft="214.166654965116,114.399999204477" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="178.499998770654,106.999999439518">
@@ -361,10 +381,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="238.4,41.6"
-          Id="Package\Load product category transalation"
-          TopLeft="16.66666575604,171.599998806715" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
           TopLeft="214.166654965116,140.799999204477">
@@ -393,10 +409,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="144,41.6"
-          Id="Package\Load products"
-          TopLeft="229.999987433355,220.466665178074" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
           TopLeft="255.06666575604,192.399998806715">
@@ -425,10 +437,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="144,41.6"
-          Id="Package\Load Reviews"
-          TopLeft="4.16666643901016,253.933331567513" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
           TopLeft="229.999987433355,241.266665178074">
@@ -463,10 +471,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="134.4,41.6"
-          Id="Package\Load sellers"
-          TopLeft="235.833320447969,289.466664653751" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
           TopLeft="148.16666643901,280.333331567513">
@@ -501,10 +505,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="133.6,41.6"
-          Id="Package\Load orders"
-          TopLeft="33.3333315120804,335.39999766767" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
           TopLeft="235.833320447969,315.866664653751">
