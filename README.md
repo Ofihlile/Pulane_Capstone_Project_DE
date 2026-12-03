@@ -1,9 +1,10 @@
 # Pulane_Capstone_Project_DE
 Capstone project for data engineering
 
-Business Analytics – Q1 to Q4
-Q1. Monthly revenue and order count trend (2017–2018)
-SQL query
+**Business Analytics – Q1 to Q4**
+**Q1. Monthly revenue and order count trend (2017–2018)**
+**SQL query**
+---sql
 USE olist_dwh;
 GO
 
@@ -26,7 +27,7 @@ ORDER BY
     order_month;
 
 
-Results
+**Results**
 Month	Revenue	Orders
 Jan 2017	120,312.87	789
 Feb 2017	247,303.02	1,733
@@ -50,7 +51,7 @@ Jul 2018	895,507.22	6,273
 Aug 2018	854,686.33	6,452
 Sep 2018	145.00	1
 
-Key findings
+**Key findings**
 - Revenue and order volumes generally increased throughout 2017.
 - November 2017 recorded the highest monthly revenue at 1,010,271.37.
 - Revenue remained relatively strong during the first eight months of 2018.
@@ -59,8 +60,8 @@ Business interpretation
 
 The business experienced substantial growth in revenue and order volumes during 2017, followed by consistently high activity during the first eight months of 2018. November 2017 was the strongest month analysed.
 
-Q2. Top 10 product categories by revenue
-SQL query
+**Q2. Top 10 product categories by revenue**
+**SQL query**
 USE olist_dwh;
 GO
 
@@ -78,7 +79,7 @@ ORDER BY
     total_revenue DESC;
 
 
-Results
+**Results**
 Product category	Revenue	Orders	Items sold
 health_beauty	1,258,681.34	8,836	9,670
 watches_gifts	1,205,005.68	5,624	5,991
@@ -91,17 +92,17 @@ housewares	632,248.66	5,884	6,964
 auto	592,720.11	3,897	4,235
 garden_tools	485,256.46	3,518	4,347
 
-Key findings
+**Key findings**
 - Health and beauty generated the highest revenue at 1,258,681.34.
 - Watches and gifts ranked second at 1,205,005.68.
 - Bed, bath and table recorded the highest order count and items sold among the top 10 categories.
 - Garden tools ranked tenth at 485,256.46.
-Business interpretation
+**Business interpretation**
 
 Health and beauty and watches and gifts are the leading revenue-generating categories. Bed, bath and table also demonstrates strong demand, recording the highest number of orders and items sold among the top categories.
 
-Q3. Top 10 sellers by revenue and their average review scores
-SQL query
+**Q3. Top 10 sellers by revenue and their average review scores**
+**SQL query**
 USE olist_dwh;
 GO
 
@@ -147,7 +148,7 @@ ORDER BY
     sr.total_revenue DESC;
 
 
-Results
+**Results**
 Seller ID	Revenue	Average review score
 4869f7a5dfa277a7dca6462dcf3b52b2	229,472.63	4.13
 53243585a1d6dc2643021fd1853d8905	222,776.05	4.13
@@ -160,7 +161,7 @@ da8622b14eb17ae2831f4ac5b9dab84a	160,236.57	4.18
 1025f0e2d44d7041d6cf58b6550e0bfa	138,968.55	4.00
 955fee9216a65b617aa5c0531780ce60	135,171.70	4.16
 
-Key findings
+**Key findings**
 - The highest-revenue seller generated 229,472.63.
 - All 10 sellers achieved average review scores above 3.4.
 - Seller fa1c13f2614d7b5c4749cbc52fecda94 achieved the highest average review score at approximately 4.34.
@@ -169,8 +170,8 @@ Business interpretation
 
 High revenue does not automatically correspond to the highest customer satisfaction. Seller performance should therefore be evaluated using both revenue and customer review scores.
 
-Q4. Percentage of orders delivered late, by customer state
-SQL query
+**Q4. Percentage of orders delivered late, by customer state**
+**SQL query**
 USE olist_dwh;
 GO
 
@@ -203,7 +204,7 @@ ORDER BY
     late_delivery_percentage DESC;
 
 
-Results
+**Results**
 State	Delivered orders	Late orders	Late delivery %
 AL	397	95	23.93%
 MA	717	141	19.67%
@@ -233,18 +234,18 @@ AM	145	6	4.14%
 AC	80	3	3.75%
 RO	243	7	2.88%
 
-Key findings
+**Key findings**
 - Alagoas (AL) recorded the highest late-delivery percentage at 23.93%.
 - Maranhão (MA) followed at 19.67%.
 - Rondônia (RO) recorded the lowest late-delivery percentage at 2.88%.
 - São Paulo (SP) had the highest number of late orders at 2,387, but its late-delivery rate was 5.89%.
-Business interpretation
+**Business interpretation**
 
 Late-delivery performance varies considerably by customer state. Some states have high late-delivery percentages despite relatively low order volumes. Delivery performance should therefore be monitored by geographic region rather than relying only on total late-order counts.
 
-Business Analytics – Questions 5–8
-Q5. What is the average delivery time by seller state to customer state? (Top 10 routes)
-SQL query
+**Business Analytics – Questions 5–8**
+**Q5. What is the average delivery time by seller state to customer state? (Top 10 routes)**
+**SQL query**
 USE olist_dwh;
 GO
 
@@ -277,7 +278,8 @@ GROUP BY
     customer_state
 ORDER BY
     avg_delivery_days DESC;
-Results
+    
+**Results**
 Seller state	Customer state	Orders	Average delivery days
 CE	AM	1	139.00
 AM	AL	1	91.00
@@ -289,16 +291,20 @@ GO	AM	2	32.00
 SP	RR	33	31.58
 MS	BA	3	31.33
 PB	AL	1	31.00
-Key findings
+
+**Key findings**
 - The Ceará-to-Amazonas route recorded the highest average delivery time at 139 days.
 - The Amazonas-to-Alagoas route followed at 91 days.
 - São Paulo to Roraima recorded 33 orders and an average delivery time of 31.58 days.
 - Several routes have very low order volumes, so their averages should be interpreted carefully.
-Business interpretation
+
+**Business interpretation**
 
 Delivery times vary significantly between seller and customer states. Long-distance routes may present logistical challenges. The business should investigate routes with consistently high delivery times and consider improvements to transportation and distribution.
-Q6. What is the payment type mix by revenue and average installments?
-SQL query
+
+
+**Q6. What is the payment type mix by revenue and average installments?**
+**SQL query**
 USE olist_dwh;
 GO
 
@@ -320,25 +326,30 @@ GROUP BY
     dpt.payment_type
 ORDER BY
     total_revenue DESC;
-Results
+    
+**Results**
 Payment type	Payment records	Revenue	Average installments	Revenue share
 credit_card	76,795	12,542,084.19	3.51	78.34%
 boleto	19,784	2,869,361.27	1.00	17.92%
 voucher	5,775	379,436.87	1.00	2.37%
 debit_card	1,529	217,989.79	1.00	1.36%
 not_defined	3	0.00	1.00	0.00%
-Key findings
+
+**Key findings**
 - Credit cards contributed the largest share of revenue at 78.34%.
 - Boleto was the second-largest payment method, contributing 17.92%.
 - Credit card payments averaged 3.51 installments.
 - Boleto, voucher and debit card payments averaged one installment.
-Business interpretation
+  
+**Business interpretation**
 
 Credit cards are the dominant payment method, accounting for most of the revenue generated. The average installment figure also indicates that credit card purchases are more frequently spread across multiple payments than other payment types.
-Q7. What percentage of customers are repeat customers?
-SQL query
 
-This analysis uses customer_unique_id to identify individual customers rather than customer_id, which can differ across orders.
+**Q7. What percentage of customers are repeat customers?**
+**SQL query**
+
+--This analysis uses customer_unique_id to identify individual customers rather than customer_id, which can differ across orders.
+
 USE olist_dwh;
 GO
 
@@ -368,24 +379,30 @@ SELECT
         AS DECIMAL(10,2)
     ) AS repeat_customer_percentage
 FROM customer_orders;
-Results
+
+**Results**
+
 Metric	Result
 Total unique customers	95,420
 Repeat customers	2,913
 One-time customers	92,507
 Repeat customer percentage	3.05%
-Key findings
+
+**Key findings**
 - The analysis identified 95,420 unique customers.
 - Only 2,913 customers placed more than one order.
 - Repeat customers represent 3.05% of the customer base.
 - The majority of customers, 92,507, placed only one order.
-Business interpretation
+  
+**Business interpretation**
 
 The repeat customer rate is relatively low, indicating that most customers made a single purchase during the period analysed. The business could investigate customer retention strategies, loyalty programmes and targeted promotions to encourage repeat purchases.
-Q8. Does late delivery affect customer review scores?
-SQL query
 
-The analysis compares average review scores for late and on-time delivered orders. Reviews are aggregated at order level to avoid counting the same order multiple times.
+**Q8. Does late delivery affect customer review scores?**
+**SQL query**
+
+**--The analysis compares average review scores for late and on-time delivered orders. Reviews are aggregated at order level to avoid counting the same order multiple times.**
+
 USE olist_dwh;
 GO
 
@@ -422,28 +439,18 @@ GROUP BY
     od.is_late
 ORDER BY
     od.is_late;
-Results
+    
+**Results**
+
 Delivery status	Reviewed orders	Average review score
 On-time delivery	87,699	4.30
 Late delivery	7,616	2.57
-Key findings
+
+**Key findings**
 - On-time deliveries received an average review score of 4.30.
 - Late deliveries received an average review score of 2.57.
 - Late deliveries received scores that were 1.73 points lower than on-time deliveries.
-Business interpretation
+  
+**Business interpretation**
 
 The results show a strong relationship between delivery delays and lower customer satisfaction. Orders delivered late received considerably lower average review scores. Improving delivery reliability could therefore contribute to better customer experiences and higher review scores.
-Final README structure
-Your Business Analytics section should now contain all eight questions:
-Question	Analysis
-Q1	Monthly revenue and order count trend
-Q2	Top 10 product categories by revenue
-Q3	Top 10 sellers by revenue and average review score
-Q4	Late delivery percentage by customer state
-Q5	Average delivery days by seller-to-customer state route
-Q6	Payment type mix by revenue and installments
-Q7	Repeat customer rate
-Q8	Impact of late delivery on review scores
-Before committing Q5–Q8: check that the Gold column names in these queries match your actual schema, particularly seller_state, payment_type, and payment_installments. The figures above are your reported results; don't rerun or replace them unless validation shows a discrepancy.
-
-Once these are added, we can review the complete README against the project requirements.
