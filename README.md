@@ -62,7 +62,7 @@ Sep 2018	145.00	1
 
 The business experienced substantial growth in revenue and order volumes during 2017, followed by consistently high activity during the first eight months of 2018. November 2017 was the strongest month analysed.
 
-**Q2. Top 10 product categories by revenue**
+## Q2. Top 10 product categories by revenue
 **SQL query**
 USE olist_dwh;
 GO
@@ -104,7 +104,7 @@ garden_tools	485,256.46	3,518	4,347
 
 Health and beauty and watches and gifts are the leading revenue-generating categories. Bed, bath and table also demonstrates strong demand, recording the highest number of orders and items sold among the top categories.
 
-**Q3. Top 10 sellers by revenue and their average review scores**
+## Q3. Top 10 sellers by revenue and their average review scores
 **SQL query**
 USE olist_dwh;
 GO
@@ -173,7 +173,7 @@ Business interpretation
 
 High revenue does not automatically correspond to the highest customer satisfaction. Seller performance should therefore be evaluated using both revenue and customer review scores.
 
-**Q4. Percentage of orders delivered late, by customer state**
+## Q4. Percentage of orders delivered late, by customer state
 **SQL query**
 USE olist_dwh;
 GO
@@ -247,8 +247,8 @@ RO	243	7	2.88%
 
 Late-delivery performance varies considerably by customer state. Some states have high late-delivery percentages despite relatively low order volumes. Delivery performance should therefore be monitored by geographic region rather than relying only on total late-order counts.
 
-**Business Analytics – Questions 5–8**
-**Q5. What is the average delivery time by seller state to customer state? (Top 10 routes)**
+## Business Analytics – Questions 5–8
+## Q5. What is the average delivery time by seller state to customer state? (Top 10 routes)
 **SQL query**
 USE olist_dwh;
 GO
@@ -307,7 +307,7 @@ PB	AL	1	31.00
 Delivery times vary significantly between seller and customer states. Long-distance routes may present logistical challenges. The business should investigate routes with consistently high delivery times and consider improvements to transportation and distribution.
 
 
-**Q6. What is the payment type mix by revenue and average installments?**
+## Q6. What is the payment type mix by revenue and average installments?
 **SQL query**
 USE olist_dwh;
 GO
@@ -349,7 +349,7 @@ not_defined	3	0.00	1.00	0.00%
 
 Credit cards are the dominant payment method, accounting for most of the revenue generated. The average installment figure also indicates that credit card purchases are more frequently spread across multiple payments than other payment types.
 
-**Q7. What percentage of customers are repeat customers?**
+## Q7. What percentage of customers are repeat customers?
 **SQL query**
 
 --This analysis uses customer_unique_id to identify individual customers rather than customer_id, which can differ across orders.
@@ -402,10 +402,10 @@ Repeat customer percentage	3.05%
 
 The repeat customer rate is relatively low, indicating that most customers made a single purchase during the period analysed. The business could investigate customer retention strategies, loyalty programmes and targeted promotions to encourage repeat purchases.
 
-**Q8. Does late delivery affect customer review scores?**
+## Q8. Does late delivery affect customer review scores?
 **SQL query**
 
-**--The analysis compares average review scores for late and on-time delivered orders. Reviews are aggregated at order level to avoid counting the same order multiple times.**
+**The analysis compares average review scores for late and on-time delivered orders. Reviews are aggregated at order level to avoid counting the same order multiple times.**
 
 USE olist_dwh;
 GO
