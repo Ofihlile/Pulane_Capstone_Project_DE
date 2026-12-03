@@ -5,14 +5,14 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="FNBU7CB3C24"
   DTS:CreatorName="FNBJNB01\F5045207"
-  DTS:DTSID="{6EFE4915-42A1-4049-BF76-52F130BF665B}"
+  DTS:DTSID="{6CFCA20A-ED30-4F57-AAEA-8BAAFEAA80F5}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="7177"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="load_geolocation"
   DTS:PackageType="5"
-  DTS:VersionBuild="3"
-  DTS:VersionGUID="{33F4189B-C03F-4B0E-AB79-E0006A3AD8CC}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{409A8139-D313-43A8-84A0-3A658B1ABD2F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -81,6 +81,71 @@
         </DTS:ConnectionManager>
       </DTS:ObjectData>
     </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 1]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{48372F1B-EDE9-422C-815B-12A389A2E5CF}"
+      DTS:ObjectName="Flat File Connection Manager 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="7177"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\f5045207\Capstone_Puli_Recent\brightlearn_olist_dwh_2026\data\raw\olist_geolocation_dataset.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="geolocation_zip_code_prefix"
+              DTS:DTSID="{7ECF9E11-11C0-4745-9AD4-8DA8170029E2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="geolocation_lat"
+              DTS:DTSID="{A705A4AE-0E66-4CB4-9957-905B59592DA5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="geolocation_lng"
+              DTS:DTSID="{C58AED6C-35F0-414E-A376-F66CEA0F4EEF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="geolocation_city"
+              DTS:DTSID="{793DF158-5DD2-415A-BD62-658F5D93C3A0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="geolocation_state"
+              DTS:DTSID="{AD441313-ECFD-48A7-B07A-EDE6FA42CCE5}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
   </DTS:ConnectionManagers>
   <DTS:Variables />
   <DTS:Executables>
@@ -120,8 +185,8 @@
               <connections>
                 <connection
                   refId="Package\Data Flow Task\Flat File Source.Connections[FlatFileConnection]"
-                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
-                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager 1]"
                   name="FlatFileConnection" />
               </connections>
               <outputs>
@@ -130,15 +195,15 @@
                   name="Flat File Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_zip_code_prefix&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_zip_code_prefix&quot;]"
+                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_zip_code_prefix]"
                       length="50"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_zip_code_prefix&quot;]"
-                      name="&quot;geolocation_zip_code_prefix&quot;"
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_zip_code_prefix]"
+                      name="geolocation_zip_code_prefix"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -152,15 +217,15 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_lat&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_lat]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_lat&quot;]"
+                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_lat]"
                       length="50"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_lat&quot;]"
-                      name="&quot;geolocation_lat&quot;"
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_lat]"
+                      name="geolocation_lat"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -174,15 +239,15 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_lng&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_lng]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_lng&quot;]"
+                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_lng]"
                       length="50"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_lng&quot;]"
-                      name="&quot;geolocation_lng&quot;"
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_lng]"
+                      name="geolocation_lng"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -196,15 +261,15 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_city&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_city]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_city&quot;]"
+                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_city]"
                       length="50"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_city&quot;]"
-                      name="&quot;geolocation_city&quot;"
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_city]"
+                      name="geolocation_city"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -218,15 +283,15 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_state&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_state]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_state&quot;]"
+                      externalMetadataColumnId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_state]"
                       length="50"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_state&quot;]"
-                      name="&quot;geolocation_state&quot;"
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_state]"
+                      name="geolocation_state"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -243,35 +308,35 @@
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_zip_code_prefix&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_zip_code_prefix]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      name="&quot;geolocation_zip_code_prefix&quot;" />
+                      name="geolocation_zip_code_prefix" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_lat&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_lat]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      name="&quot;geolocation_lat&quot;" />
+                      name="geolocation_lat" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_lng&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_lng]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      name="&quot;geolocation_lng&quot;" />
+                      name="geolocation_lng" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_city&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_city]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      name="&quot;geolocation_city&quot;" />
+                      name="geolocation_city" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[&quot;geolocation_state&quot;]"
+                      refId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[geolocation_state]"
                       codePage="1252"
                       dataType="str"
                       length="50"
-                      name="&quot;geolocation_state&quot;" />
+                      name="geolocation_state" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -319,7 +384,7 @@
                 <property
                   dataType="System.String"
                   description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[dbo].[stg_geolocation]</property>
+                  name="OpenRowset">[bronze].[geolocation]</property>
                 <property
                   dataType="System.String"
                   description="Specifies the variable that contains the name of the database object used to open a rowset."
@@ -376,45 +441,45 @@
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[&quot;geolocation_zip_code_prefix&quot;]"
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_zip_code_prefix]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
-                      cachedName="&quot;geolocation_zip_code_prefix&quot;"
+                      cachedName="geolocation_zip_code_prefix"
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_zip_code_prefix]"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_zip_code_prefix&quot;]" />
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_zip_code_prefix]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[&quot;geolocation_lat&quot;]"
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_lat]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
-                      cachedName="&quot;geolocation_lat&quot;"
+                      cachedName="geolocation_lat"
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_lat]"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_lat&quot;]" />
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_lat]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[&quot;geolocation_lng&quot;]"
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_lng]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
-                      cachedName="&quot;geolocation_lng&quot;"
+                      cachedName="geolocation_lng"
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_lng]"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_lng&quot;]" />
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_lng]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[&quot;geolocation_city&quot;]"
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_city]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
-                      cachedName="&quot;geolocation_city&quot;"
+                      cachedName="geolocation_city"
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_city]"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_city&quot;]" />
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_city]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[&quot;geolocation_state&quot;]"
+                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[geolocation_state]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
-                      cachedName="&quot;geolocation_state&quot;"
+                      cachedName="geolocation_state"
                       externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[geolocation_state]"
-                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[&quot;geolocation_state&quot;]" />
+                      lineageId="Package\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[geolocation_state]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -501,7 +566,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{628D24FD-7670-406C-B9C3-AE170F1DE378}"
-          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'stg_geolocation'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE dbo.stg_geolocation&#xA;    (&#xA;        geolocation_zip_code_prefix VARCHAR(20),&#xA;        geolocation_lat DECIMAL(18,8),&#xA;        geolocation_lng DECIMAL(18,8),&#xA;        geolocation_city VARCHAR(100),&#xA;        geolocation_state VARCHAR(10)&#xA;    );&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="IF NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM sys.tables&#xA;    WHERE name = 'geolocation'&#xA;)&#xA;BEGIN&#xA;    CREATE TABLE bronze.geolocation&#xA;    (&#xA;        geolocation_zip_code_prefix VARCHAR(20),&#xA;        geolocation_lat DECIMAL(18,8),&#xA;        geolocation_lng DECIMAL(18,8),&#xA;        geolocation_city VARCHAR(100),&#xA;        geolocation_state VARCHAR(10)&#xA;    );&#xA;END;&#xA;&#xA;---My laptop gives me issues deleting the toolbox controllers, &#xA;---Instead of creating two execute tasks, I will use one.&#xA;&#xA;---Truncate table task&#xA;TRUNCATE TABLE bronze.geolocation;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -528,13 +593,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Execute SQL Task"
-          TopLeft="272.499985111257,32.9333331043191" />
-        <NodeLayout
           Size="150.4,41.6"
           Id="Package\Data Flow Task"
           TopLeft="287.499984291693,129.999999095996" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="272.499985111257,32.9333331043191" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="358.799984701475,74.5333331043191">
@@ -572,33 +637,33 @@
         <NodeLayout
           Size="171.2,41.6"
           Id="Package\Data Flow Task\OLE DB Destination"
-          TopLeft="244.666653599177,147.633332344956" />
+          TopLeft="244.999986613791,127.399999114076" />
         <EdgeLayout
           Id="Package\Data Flow Task.Paths[Flat File Source Output]"
           TopLeft="319.766653325989,69.3333331404792">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="10.5000002731881,78.2999992044767"
+              EndConnector="10.8333332878018,58.0666659735972"
               Start="0,0"
-              End="10.5000002731881,70.7999992044767">
+              End="10.8333332878018,50.5666659735972">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.1499996022383" />
+                    End="0,25.0333329867986" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,35.1499996022383"
-                    Point2="0,39.1499996022383"
-                    Point3="4,39.1499996022383" />
+                    Point1="0,25.0333329867986"
+                    Point2="0,29.0333329867986"
+                    Point3="4,29.0333329867986" />
                   <mssgle:LineSegment
-                    End="6.50000027318811,39.1499996022383" />
+                    End="6.83333328780179,29.0333329867986" />
                   <mssgle:CubicBezierSegment
-                    Point1="6.50000027318811,39.1499996022383"
-                    Point2="10.5000002731881,39.1499996022383"
-                    Point3="10.5000002731881,43.1499996022383" />
+                    Point1="6.83333328780179,29.0333329867986"
+                    Point2="10.8333332878018,29.0333329867986"
+                    Point3="10.8333332878018,33.0333329867986" />
                   <mssgle:LineSegment
-                    End="10.5000002731881,70.7999992044767" />
+                    End="10.8333332878018,50.5666659735972" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
