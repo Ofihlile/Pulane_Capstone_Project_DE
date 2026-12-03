@@ -1,8 +1,9 @@
 # Pulane_Capstone_Project_DE
 Capstone project for data engineering
 
-**Business Analytics – Q1 to Q4**
-**Q1. Monthly revenue and order count trend (2017–2018)**
+## Business Analytics – Q1 to Q4
+## Q1. Monthly revenue and order count trend (2017–2018)
+
 **SQL query**
 ---sql
 USE olist_dwh;
@@ -26,7 +27,7 @@ ORDER BY
     order_year,
     order_month;
 
-
+</> Markdown
 **Results**
 Month	Revenue	Orders
 Jan 2017	120,312.87	789
@@ -56,7 +57,8 @@ Sep 2018	145.00	1
 - November 2017 recorded the highest monthly revenue at 1,010,271.37.
 - Revenue remained relatively strong during the first eight months of 2018.
 - September 2018 contains only one recorded order, worth 145.00, indicating that the month is incomplete in the available results.
-Business interpretation
+- 
+**Business interpretation**
 
 The business experienced substantial growth in revenue and order volumes during 2017, followed by consistently high activity during the first eight months of 2018. November 2017 was the strongest month analysed.
 
@@ -97,6 +99,7 @@ garden_tools	485,256.46	3,518	4,347
 - Watches and gifts ranked second at 1,205,005.68.
 - Bed, bath and table recorded the highest order count and items sold among the top 10 categories.
 - Garden tools ranked tenth at 485,256.46.
+  
 **Business interpretation**
 
 Health and beauty and watches and gifts are the leading revenue-generating categories. Bed, bath and table also demonstrates strong demand, recording the highest number of orders and items sold among the top categories.
@@ -239,6 +242,7 @@ RO	243	7	2.88%
 - Maranhão (MA) followed at 19.67%.
 - Rondônia (RO) recorded the lowest late-delivery percentage at 2.88%.
 - São Paulo (SP) had the highest number of late orders at 2,387, but its late-delivery rate was 5.89%.
+  
 **Business interpretation**
 
 Late-delivery performance varies considerably by customer state. Some states have high late-delivery percentages despite relatively low order volumes. Delivery performance should therefore be monitored by geographic region rather than relying only on total late-order counts.
