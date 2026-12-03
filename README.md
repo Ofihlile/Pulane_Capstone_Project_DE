@@ -458,3 +458,32 @@ Late delivery	7,616	2.57
 **Business interpretation**
 
 The results show a strong relationship between delivery delays and lower customer satisfaction. Orders delivered late received considerably lower average review scores. Improving delivery reliability could therefore contribute to better customer experiences and higher review scores.
+
+
+## ETL Orchestration and Rerun Testing
+
+The ETL pipeline is orchestrated using SQL Server Integration Services (SSIS), with the following execution sequence:
+
+1. **Bronze Layer:** `00_master.dtsx` executes the nine individual Bronze packages to load the raw CSV data.
+2. **Silver Layer:** `10_silver_load.dtsx` executes `04_silver_create_and_load.sql` to clean, standardise and load the Silver tables.
+3. **Gold Layer:** `20_gold_load.dtsx` executes the Gold dimension, fact and validation scripts in sequence.
+
+The overall pipeline is controlled by `99_master_pipeline.dtsx`, which executes Bronze, Silver and Gold in the correct order.
+
+### Rerun Test Results
+
+The complete master pipeline was executed twice successfully to verify rerun reliability and prevent duplicate record accumulation.
+
+The second execution retained the expected row counts across all Gold tables.
+
+| Gold Table | Expected Rows | Actual Rows | Status |
+|---|---:|---:|---|
+| `dim_customer` | 98,481 | 98,481 | PASS |
+| `dim_product` | 32,952 | 32,952 | PASS |
+| `dim_seller` | 3,096 | 3,096 | PASS |
+| `dim_date` | 1,462 | 1,462 | PASS |
+| `fact_sales` | 112,650 | 112,650 | PASS |
+| `fact_payments` | 103,886 | 103,886 | PASS |
+| `fact_reviews` | 98,410 | 98,410 | PASS |
+
+**Result:** All seven Gold dimension and fact tables retained their expected row counts after the second execution. No additional rows accumulated during the rerun test.
