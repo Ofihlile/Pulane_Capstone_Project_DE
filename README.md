@@ -5,7 +5,7 @@ Capstone project for data engineering
 ## Q1. Monthly revenue and order count trend (2017–2018)
 
 **SQL query**
----sql
+'''sql:
 USE olist_dwh;
 GO
 
