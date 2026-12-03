@@ -241,3 +241,209 @@ Key findings
 Business interpretation
 
 Late-delivery performance varies considerably by customer state. Some states have high late-delivery percentages despite relatively low order volumes. Delivery performance should therefore be monitored by geographic region rather than relying only on total late-order counts.
+
+Business Analytics – Questions 5–8
+Q5. What is the average delivery time by seller state to customer state? (Top 10 routes)
+SQL query
+USE olist_dwh;
+GO
+
+WITH order_routes AS
+(
+    SELECT DISTINCT
+        fs.order_id,
+        ds.seller_state,
+        dc.customer_state,
+        fs.days_to_deliver
+    FROM gold.fact_sales fs
+    INNER JOIN gold.dim_seller ds
+        ON fs.seller_key = ds.seller_key
+    INNER JOIN gold.dim_customer dc
+        ON fs.customer_key = dc.customer_key
+    WHERE
+        fs.days_to_deliver IS NOT NULL
+        AND fs.seller_key <> -1
+        AND fs.customer_key <> -1
+)
+SELECT TOP (10)
+    seller_state,
+    customer_state,
+    COUNT(*) AS order_count,
+    CAST(AVG(CAST(days_to_deliver AS DECIMAL(10,2)))
+        AS DECIMAL(10,2)) AS avg_delivery_days
+FROM order_routes
+GROUP BY
+    seller_state,
+    customer_state
+ORDER BY
+    avg_delivery_days DESC;
+Results
+Seller state	Customer state	Orders	Average delivery days
+CE	AM	1	139.00
+AM	AL	1	91.00
+BA	AC	1	67.00
+ES	PA	3	36.67
+RO	SE	1	36.00
+BA	AM	1	33.00
+GO	AM	2	32.00
+SP	RR	33	31.58
+MS	BA	3	31.33
+PB	AL	1	31.00
+Key findings
+- The Ceará-to-Amazonas route recorded the highest average delivery time at 139 days.
+- The Amazonas-to-Alagoas route followed at 91 days.
+- São Paulo to Roraima recorded 33 orders and an average delivery time of 31.58 days.
+- Several routes have very low order volumes, so their averages should be interpreted carefully.
+Business interpretation
+
+Delivery times vary significantly between seller and customer states. Long-distance routes may present logistical challenges. The business should investigate routes with consistently high delivery times and consider improvements to transportation and distribution.
+Q6. What is the payment type mix by revenue and average installments?
+SQL query
+USE olist_dwh;
+GO
+
+SELECT
+    dpt.payment_type,
+    COUNT(*) AS payment_records,
+    SUM(fp.payment_value) AS total_revenue,
+    CAST(AVG(CAST(fp.payment_installments AS DECIMAL(10,2)))
+        AS DECIMAL(10,2)) AS avg_installments,
+    CAST(
+        100.0 * SUM(fp.payment_value)
+        / NULLIF(SUM(SUM(fp.payment_value)) OVER (), 0)
+        AS DECIMAL(10,2)
+    ) AS revenue_percentage
+FROM gold.fact_payments fp
+INNER JOIN gold.dim_payment_type dpt
+    ON fp.payment_type_key = dpt.payment_type_key
+GROUP BY
+    dpt.payment_type
+ORDER BY
+    total_revenue DESC;
+Results
+Payment type	Payment records	Revenue	Average installments	Revenue share
+credit_card	76,795	12,542,084.19	3.51	78.34%
+boleto	19,784	2,869,361.27	1.00	17.92%
+voucher	5,775	379,436.87	1.00	2.37%
+debit_card	1,529	217,989.79	1.00	1.36%
+not_defined	3	0.00	1.00	0.00%
+Key findings
+- Credit cards contributed the largest share of revenue at 78.34%.
+- Boleto was the second-largest payment method, contributing 17.92%.
+- Credit card payments averaged 3.51 installments.
+- Boleto, voucher and debit card payments averaged one installment.
+Business interpretation
+
+Credit cards are the dominant payment method, accounting for most of the revenue generated. The average installment figure also indicates that credit card purchases are more frequently spread across multiple payments than other payment types.
+Q7. What percentage of customers are repeat customers?
+SQL query
+
+This analysis uses customer_unique_id to identify individual customers rather than customer_id, which can differ across orders.
+USE olist_dwh;
+GO
+
+WITH customer_orders AS
+(
+    SELECT
+        dc.customer_unique_id,
+        COUNT(DISTINCT fs.order_id) AS total_orders
+    FROM gold.fact_sales fs
+    INNER JOIN gold.dim_customer dc
+        ON fs.customer_key = dc.customer_key
+    WHERE
+        fs.customer_key <> -1
+        AND dc.customer_unique_id IS NOT NULL
+    GROUP BY
+        dc.customer_unique_id
+)
+SELECT
+    COUNT(*) AS total_unique_customers,
+    SUM(CASE WHEN total_orders > 1 THEN 1 ELSE 0 END)
+        AS repeat_customers,
+    SUM(CASE WHEN total_orders = 1 THEN 1 ELSE 0 END)
+        AS one_time_customers,
+    CAST(
+        100.0 * SUM(CASE WHEN total_orders > 1 THEN 1 ELSE 0 END)
+        / NULLIF(COUNT(*), 0)
+        AS DECIMAL(10,2)
+    ) AS repeat_customer_percentage
+FROM customer_orders;
+Results
+Metric	Result
+Total unique customers	95,420
+Repeat customers	2,913
+One-time customers	92,507
+Repeat customer percentage	3.05%
+Key findings
+- The analysis identified 95,420 unique customers.
+- Only 2,913 customers placed more than one order.
+- Repeat customers represent 3.05% of the customer base.
+- The majority of customers, 92,507, placed only one order.
+Business interpretation
+
+The repeat customer rate is relatively low, indicating that most customers made a single purchase during the period analysed. The business could investigate customer retention strategies, loyalty programmes and targeted promotions to encourage repeat purchases.
+Q8. Does late delivery affect customer review scores?
+SQL query
+
+The analysis compares average review scores for late and on-time delivered orders. Reviews are aggregated at order level to avoid counting the same order multiple times.
+USE olist_dwh;
+GO
+
+WITH order_delivery AS
+(
+    SELECT DISTINCT
+        order_id,
+        is_late
+    FROM gold.fact_sales
+    WHERE is_late IS NOT NULL
+),
+order_reviews AS
+(
+    SELECT
+        order_id,
+        AVG(CAST(review_score AS DECIMAL(10,2)))
+            AS avg_review_score
+    FROM gold.fact_reviews
+    GROUP BY
+        order_id
+)
+SELECT
+    CASE
+        WHEN od.is_late = 1 THEN 'Late delivery'
+        ELSE 'On-time delivery'
+    END AS delivery_status,
+    COUNT(*) AS reviewed_orders,
+    CAST(AVG(orr.avg_review_score) AS DECIMAL(10,2))
+        AS avg_review_score
+FROM order_delivery od
+INNER JOIN order_reviews orr
+    ON od.order_id = orr.order_id
+GROUP BY
+    od.is_late
+ORDER BY
+    od.is_late;
+Results
+Delivery status	Reviewed orders	Average review score
+On-time delivery	87,699	4.30
+Late delivery	7,616	2.57
+Key findings
+- On-time deliveries received an average review score of 4.30.
+- Late deliveries received an average review score of 2.57.
+- Late deliveries received scores that were 1.73 points lower than on-time deliveries.
+Business interpretation
+
+The results show a strong relationship between delivery delays and lower customer satisfaction. Orders delivered late received considerably lower average review scores. Improving delivery reliability could therefore contribute to better customer experiences and higher review scores.
+Final README structure
+Your Business Analytics section should now contain all eight questions:
+Question	Analysis
+Q1	Monthly revenue and order count trend
+Q2	Top 10 product categories by revenue
+Q3	Top 10 sellers by revenue and average review score
+Q4	Late delivery percentage by customer state
+Q5	Average delivery days by seller-to-customer state route
+Q6	Payment type mix by revenue and installments
+Q7	Repeat customer rate
+Q8	Impact of late delivery on review scores
+Before committing Q5–Q8: check that the Gold column names in these queries match your actual schema, particularly seller_state, payment_type, and payment_installments. The figures above are your reported results; don't rerun or replace them unless validation shows a discrepancy.
+
+Once these are added, we can review the complete README against the project requirements.
